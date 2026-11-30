@@ -45,6 +45,8 @@ internal object TankobunIcons {
     val Extension: ImageVector = TablerIcons.Puzzle
     val FitScreen: ImageVector = TablerIcons.AspectRatio
     val Flag: ImageVector = TablerIcons.Flag
+    val Flask: ImageVector = TablerIcons.Flask
+    val Warning: ImageVector = TablerIcons.AlertTriangle
     val FormatLineSpacing: ImageVector = TablerIcons.LineHeight
     val FormatListBulleted: ImageVector = TablerIcons.List
     val GridView: ImageVector = TablerIcons.LayoutGrid

@@ -824,7 +824,7 @@
     <string name="app_tour_library_point_1">Search and filter by genre, format, status, or country.</string>
     <string name="app_tour_library_point_2">Switch views and use batch selection as your shelf grows.</string>
     <string name="app_tour_browse_title">Discover what to read next</string>
-    <string name="app_tour_browse_body">Browse uses AniList and MangaBaka metadata to show popular, trending, and searchable manga.</string>
+    <string name="app_tour_browse_body">Browse uses AniList metadata to surface popular, trending, and searchable manga.</string>
     <string name="app_tour_browse_point_1">Search by title or narrow results with the filter chips.</string>
     <string name="app_tour_browse_point_2">Open a manga to see details, then add it to your library.</string>
     <string name="app_tour_profile_title">See your reading at a glance</string>
@@ -1319,4 +1319,26 @@
     <string name="chapter_groups_preferred">Preferred translation group</string>
     <string name="chapter_groups_automatic">Automatic</string>
     <string name="chapter_groups_missing">No chapters from this group in the current list</string>
+    <string name="settings_beta">Beta features</string>
+    <string name="settings_beta_subtitle">Try features that are still being tested.</string>
+    <string name="settings_beta_warning">These features are still being tested. They may be incomplete, fail, change, or be removed in a future version. Turning one off hides it again without deleting your library, reading progress or settings.</string>
+    <string name="beta_badge">BETA</string>
+    <string name="beta_summary_off">All off</string>
+    <string name="beta_novel_reader">Novel reader</string>
+    <string name="beta_novel_reader_desc">Novel sources (LNReader plugins and novel extensions) and the text reader. While off, installed novel sources stay hidden.</string>
+    <string name="beta_novel_reader_warning">The novel reader is still being tested. Some sources may not load, and chapter text, layout or reading progress may not behave as expected.</string>
+    <string name="beta_mangabaka">MangaBaka catalog</string>
+    <string name="beta_mangabaka_desc">Adds MangaBaka titles and metadata to Home, Browse and search, the For you shelf and optional MangaBaka tracking. While off, Tankobun uses only AniList.</string>
+    <string name="beta_mangabaka_warning">The MangaBaka integration is still being tested. Home and Browse may load more slowly, some titles may show incomplete details, and MangaBaka tracking sync may fail.</string>
+    <string name="beta_cover_focus">Face-aware cover crops</string>
+    <string name="beta_cover_focus_desc">On Home, covers cropped into banners and cards follow the characters\' faces instead of the middle of the image.</string>
+    <string name="beta_cover_focus_warning">Framing is estimated on your device from a small copy of each cover. It can miss faces on some covers, and the crop may shift briefly while it loads.</string>
+    <string name="beta_enable_title">Turn on this beta feature?</string>
+    <string name="beta_enable_reversible">You can turn it off at any time in Settings &gt; Beta features.</string>
+    <string name="beta_enable_confirm">Turn on</string>
+    <string name="beta_novel_sources_hidden">Installed novel sources are hidden while the novel reader beta is off. Turn it on in Settings &gt; Beta features to use them.</string>
+    <string name="beta_novel_repository_hidden">Repository added. It only has novel sources, which appear once the novel reader is turned on in Settings &gt; Beta features.</string>
+    <string name="source_novel_beta">Novel (beta)</string>
+    <string name="browse_summary_anilist">AniList manga database</string>
+    <string name="settings_anilist_subtitle_accounts">Manage sync and account connection.</string>
 </resources>

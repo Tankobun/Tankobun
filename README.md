@@ -38,7 +38,7 @@ Tankobun is an Android reader and tracking client built around an AniList-compat
 
 It is designed as a personal reading shelf: use a local library or sign in with AniList, browse manga metadata, open a manga entry, choose a user-installed source when available, read in paged or webtoon mode, and keep your progress organized.
 
-Local library mode does not require an account. Choose AniList (the default), MangaBaka, or Combined for Home, Browse, and search. Priority modes use the other catalog for complementary search results and fallback; Combined interleaves provider rankings and merges confirmed linked works. Entries keep AniList-compatible statuses, scoring, notes, progress, and custom lists. Titles without an AniList match remain usable locally.
+Local library mode does not require an account. With the MangaBaka beta turned on, choose AniList (the default), MangaBaka, or Combined for Home, Browse, and search. Priority modes use the other catalog for complementary search results and fallback; Combined interleaves provider rankings and merges confirmed linked works. Entries keep AniList-compatible statuses, scoring, notes, progress, and custom lists. Titles without an AniList match remain usable locally.
 
 Tankobun is not a content service, content host, extension repository, or manga source.
 
@@ -64,6 +64,14 @@ Tankobun is not a content service, content host, extension repository, or manga 
 - Additional MyAnimeList-compatible XML export for matched AniList titles.
 - In-app restore tools for supported backup files.
 - Library batch selection for sharing recommendations, changing status, editing custom lists, and removing manga.
+
+### Beta features
+
+Some features are still being tested. They are off by default and can be turned on in Settings → Beta features, after a warning. Turning one off hides it again without deleting the library, reading progress or settings.
+
+- **Novel reader**: novel sources (LNReader plugins and NovelSource APKs) and the text reader. While it is off, installed novel sources stay on the device but are hidden from the source manager, source picker and chapter checks, and repositories only list manga extensions. Settings backups still include them.
+- **MangaBaka catalog**: MangaBaka titles and metadata in Home, Browse and search, the navigation catalog choice, the “For you” Mix shelf and optional MangaBaka tracking. While it is off, Tankobun sends no requests to MangaBaka, uses only AniList and does not queue tracking edits.
+- **Face-aware cover crops**: on Home, covers cropped into the tablet carousel and genre cards follow the characters' faces instead of the middle of the image. Framing is estimated on the device from a small copy of each cover.
 - `.tankobun-recs` recommendation files for sharing selected manga metadata with friends, with import preview and optional import into a named custom list.
 
 ## Sources, Extensions, and Content
@@ -89,7 +97,7 @@ Existing Android-installed extensions remain supported. In **Installed**, the mi
 Extensions awaiting approval stay visible in the extension manager. A manga with a saved source shows a review action while keeping its source selection and cached chapter list; approving the extension restores the existing connection.
 
 
-Novel support uses the community LNReader plugin contract and the NovelSource text API. There is no Tankobun-specific source repository format. The same source manager accepts user-entered repository indexes; installing an LNReader plugin stores that selected plugin privately in the app. Installing a plugin authorizes its code to run. Updates keep its source identity; removing a repository does not delete reading progress or installed sources. JavaScript plugins are not automatically installed by restoring a backup.
+Novel support is a beta feature (Settings → Beta features). It uses the community LNReader plugin contract and the NovelSource text API. There is no Tankobun-specific source repository format. The same source manager accepts user-entered repository indexes; installing an LNReader plugin stores that selected plugin privately in the app. Installing a plugin authorizes its code to run. Updates keep its source identity; removing a repository does not delete reading progress or installed sources. JavaScript plugins are not automatically installed by restoring a backup.
 
 The novel reader supports vertical scrolling or screen-sized pages turned with side taps and horizontal swipes. Center taps show or hide all controls, matching the manga reader. Wide landscape screens can show two pages side by side. Optional continuous reading loads the previous and next chapters through the existing cache and offline downloads.
 
@@ -171,7 +179,7 @@ as the redirect URL.
 
 ## MangaBaka
 
-[MangaBaka](https://mangabaka.org) can be the preferred navigation catalog or complement AniList without requiring another account. Its [API](https://mangabaka.org/data/api) provides search, metadata, similar works, and Mix suggestions. Optional tracking uses a personal token with `library.read` and `library.write`, created in [API & apps](https://mangabaka.org/my/settings/api-and-apps). Connect it in Settings → Catalogs and accounts.
+MangaBaka is a beta feature, off by default; turn it on in Settings → Beta features. [MangaBaka](https://mangabaka.org) can then be the preferred navigation catalog or complement AniList without requiring another account. Its [API](https://mangabaka.org/data/api) provides search, metadata, similar works, and Mix suggestions. Optional tracking uses a personal token with `library.read` and `library.write`, created in [API & apps](https://mangabaka.org/my/settings/api-and-apps). Connect it in Settings → Catalogs and accounts.
 
 The navigation preference is saved in settings backups and does not change tracking accounts, reading sources, downloads, or local library identity. Home and Browse caches are separated by preference; the Home carousel stays at five titles and Browse shelves at ten. Combined alternates unique works in each catalog's own ranking, preserves richer artwork on linked titles, and uses the available catalog if the other fails. It does not compare popularity scores between services. “For you” remains the existing personalized MangaBaka Mix shelf based on reading and library signals; it is independent of the Combined navigation mode.
 

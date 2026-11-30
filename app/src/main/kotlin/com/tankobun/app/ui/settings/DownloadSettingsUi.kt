@@ -878,6 +878,11 @@ internal fun SettingsRoute.settingsSummary(state: TankobunUiState): String =
             state.anilistCustomLists.size,
         )
         SettingsRoute.BACKUPS -> tankobunQuantityString(R.plurals.manga_count, state.libraryItems.size, state.libraryItems.size)
+        SettingsRoute.BETA -> listOfNotNull(
+            tankobunString(R.string.beta_novel_reader).takeIf { state.betaNovelReaderEnabled },
+            tankobunString(R.string.beta_mangabaka).takeIf { state.betaMangaBakaEnabled },
+            tankobunString(R.string.beta_cover_focus).takeIf { state.betaCoverFocusEnabled },
+        ).ifEmpty { listOf(tankobunString(R.string.beta_summary_off)) }.joinToString(" / ")
         SettingsRoute.ABOUT -> tankobunString(R.string.about_summary)
         SettingsRoute.SOURCES, SettingsRoute.SOURCE_REPOSITORY -> if (state.untrustedExtensions.isNotEmpty()) {
             tankobunQuantityString(R.plurals.sources_trust_pending_count, state.untrustedExtensions.size, state.untrustedExtensions.size)

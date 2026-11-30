@@ -525,6 +525,16 @@ internal fun SourcesSettingsScreen(state: TankobunUiState, viewModel: MainViewMo
                             }
                         }
                     }
+                    if (state.betaHiddenSources.isNotEmpty()) {
+                        item(key = "beta-hidden-novels") {
+                            Text(
+                                tankobunString(R.string.beta_novel_sources_hidden),
+                                modifier = Modifier.padding(horizontal = 4.dp),
+                                style = MaterialTheme.typography.bodySmall,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                            )
+                        }
+                    }
                     if (state.allInstalledSources.isEmpty() && state.untrustedExtensions.isEmpty()) {
                         item(key = "installed-empty") {
                             TankobunEmptyState(title = tankobunString(R.string.sources_empty_installed))
@@ -951,7 +961,7 @@ internal fun ExtensionRepositoryRow(
                     name = displayName, language = extension.lang, iconUrl = iconUrl, modifier = Modifier.weight(1f),
                     metadata = listOfNotNull(
                         "v${extension.versionName}",
-                        if (extension.lnReaderPlugin != null) "Novel" else null,
+                        if (extension.lnReaderPlugin != null) tankobunString(R.string.source_novel_beta) else null,
                         if (extension.isNsfw) tankobunString(R.string.sources_nsfw) else null,
                         if (installed) tankobunString(R.string.sources_installed_sources_count, installedSources.size) else null,
                     ).joinToString(" / "),
@@ -1063,7 +1073,7 @@ internal fun ExtensionIndexEntry.matchesSourceSettingsQuery(query: String): Bool
 internal fun sourceMetadata(source: SourceDescriptor): String =
     listOfNotNull(
         source.versionName?.let { "v$it" },
-        if (source.contentKind == com.tankobun.core.model.ReadingContentKind.NOVEL) "Novel" else null,
+        if (source.contentKind == com.tankobun.core.model.ReadingContentKind.NOVEL) tankobunString(R.string.source_novel_beta) else null,
         if (source.isNsfw) tankobunString(R.string.sources_nsfw) else null,
         if (source.isPrivateExtension && !source.packageName.startsWith(com.tankobun.core.extensions.novel.LNREADER_PACKAGE_PREFIX)) tankobunString(R.string.sources_private_location) else null,
     ).joinToString(" / ")

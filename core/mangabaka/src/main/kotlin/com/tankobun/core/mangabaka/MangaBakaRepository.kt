@@ -17,6 +17,8 @@ class MangaBakaRepository(
     private val client: OkHttpClient,
     private val identity: CatalogIdentity = CatalogIdentity.Default,
     private val baseUrl: String = "https://api.mangabaka.org",
+    /** While false, no request reaches MangaBaka; callers already treat failures as "catalog unavailable". */
+    private val enabled: () -> Boolean = { true },
 ) {
     private val json = Json { ignoreUnknownKeys = true }
     private val searchLimiter = RespectfulRateLimiter(minSpacingMillis = 2_200L)
@@ -36,6 +38,7 @@ class MangaBakaRepository(
 
     internal suspend fun request(path: String, params: List<Pair<String, String>> = emptyList(), token: String? = null,
         method: String = "GET", body: JsonElement? = null, forceRefresh: Boolean = false): JsonObject = withContext(Dispatchers.IO) {
+        if (!enabled()) throw MangaBakaDisabledException()
         val url = baseUrl.toHttpUrl().newBuilder().addPathSegments(path.trimStart('/')).apply {
             params.forEach { (key, value) -> addQueryParameter(key, value) }
         }.build()
@@ -247,6 +250,9 @@ class MangaBakaRepository(
         catch (e: IOException) { if (e.message != "MangaBaka HTTP 404") throw e }
     }
 }
+
+/** MangaBaka is a beta feature; this is thrown instead of making a request while it is off. */
+class MangaBakaDisabledException : IOException("MangaBaka is turned off")
 
 data class MangaBakaProfile(val id: String, val name: String)
 data class MangaBakaLibraryPage(val entries: List<Pair<AnilistMedia, AnilistListEntry>>, val hasNextPage: Boolean)

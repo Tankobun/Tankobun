@@ -23,6 +23,8 @@ import com.tankobun.app.logic.CONTINUE_READING_LIMIT
 import com.tankobun.app.logic.ExtensionUpdateResult
 import com.tankobun.app.logic.pendingExtensionUpdates
 import com.tankobun.app.logic.latestExtensionsPerRepository
+import com.tankobun.app.logic.isNovelSource
+import com.tankobun.app.logic.visibleForBeta
 import com.tankobun.app.logic.runExtensionUpdates
 import com.tankobun.app.logic.BROWSE_LANDING_SECTION_SIZE
 import com.tankobun.app.logic.BROWSE_MANHWA_CACHE_KEY
@@ -299,7 +301,10 @@ class MainViewModel(
         TankobunUiState(
             loggedIn = initialAccessToken != null,
             clientConfigured = BuildConfig.ANILIST_CLIENT_ID.isNotBlank(),
-            catalogMode = container.settingsStore.catalogMode(),
+            catalogMode = container.settingsStore.effectiveCatalogMode(),
+            betaNovelReaderEnabled = container.settingsStore.betaNovelReaderEnabled(),
+            betaMangaBakaEnabled = container.settingsStore.betaMangaBakaEnabled(),
+            betaCoverFocusEnabled = container.settingsStore.betaCoverFocusEnabled(),
             libraryMode = initialLibraryMode,
             viewerName = container.settingsStore.viewerName(),
             anilistScoreFormat = container.settingsStore.anilistScoreFormat(),
@@ -527,9 +532,45 @@ class MainViewModel(
     }
 
     fun setCatalogMode(mode: CatalogMode) {
-        if (_state.value.catalogMode == mode) return
+        if (_state.value.catalogMode == mode || !_state.value.betaMangaBakaEnabled) return
         container.settingsStore.saveCatalogMode(mode)
         reloadCatalogNavigation(mode)
+    }
+
+    fun setBetaMangaBakaEnabled(enabled: Boolean) {
+        if (_state.value.betaMangaBakaEnabled == enabled) return
+        container.settingsStore.saveBetaMangaBakaEnabled(enabled)
+        browseMixJob?.cancel()
+        catalogTaxonomyJob?.cancel()
+        _state.update {
+            it.copy(
+                betaMangaBakaEnabled = enabled,
+                browseForYou = if (enabled) it.browseForYou else emptyList(),
+                browseForYouOpen = false,
+                browseForYouRefreshing = false,
+            )
+        }
+        loadBrowseTags()
+        // Reloads Home and Browse, which also loads or drops MangaBaka's For you shelf.
+        reloadCatalogNavigation(container.settingsStore.effectiveCatalogMode())
+        if (enabled) container.mangaBakaTracking.schedule()
+    }
+
+    fun setBetaNovelReaderEnabled(enabled: Boolean) {
+        if (_state.value.betaNovelReaderEnabled == enabled) return
+        container.settingsStore.saveBetaNovelReaderEnabled(enabled)
+        _state.update {
+            it.copy(
+                betaNovelReaderEnabled = enabled,
+                availableExtensions = repositoryEntries.visibleForBeta(enabled),
+            )
+        }
+        refreshInstalledSources()
+    }
+
+    fun setBetaCoverFocusEnabled(enabled: Boolean) {
+        container.settingsStore.saveBetaCoverFocusEnabled(enabled)
+        _state.update { it.copy(betaCoverFocusEnabled = enabled) }
     }
 
     private fun reloadCatalogNavigation(mode: CatalogMode) {
@@ -695,9 +736,16 @@ class MainViewModel(
         val requestId = ++installedSourcesRefreshId
         installedSourcesRefreshJob?.cancel()
         installedSourcesRefreshJob = viewModelScope.launch {
-            val sourceState = extensionDataSource.installedSourceState(
+            val installedState = extensionDataSource.installedSourceState(
                 preferredLanguages = _state.value.sourceLanguages,
                 disabledSourceKeys = _state.value.disabledSourceKeys,
+            )
+            // While the novel reader beta is off, installed novel sources stay on the device but out of sight.
+            val novelsEnabled = container.settingsStore.betaNovelReaderEnabled()
+            val hiddenSources = if (novelsEnabled) emptyList() else installedState.allSources.filter { it.isNovelSource() }
+            val sourceState = if (novelsEnabled) installedState else installedState.copy(
+                allSources = installedState.allSources.filterNot { it.isNovelSource() },
+                untrustedExtensions = installedState.untrustedExtensions.filterNot { it.descriptor.isNovelSource() },
             )
             val selectedSourceId = _state.value.selectedSourceId
             val selectedSourcePackageName = _state.value.selectedSourcePackageName
@@ -714,6 +762,7 @@ class MainViewModel(
                 )
                 it.copy(
                     allInstalledSources = sourceState.allSources,
+                    betaHiddenSources = hiddenSources,
                     untrustedExtensions = sourceState.untrustedExtensions,
                     installedSources = preferredSources,
                     selectedSourceId = selectedSource?.id ?: selectedSourceId.takeIf { keepMissingBoundSource },
@@ -930,6 +979,9 @@ class MainViewModel(
         }
     }
 
+    /** Every entry of the loaded repositories, including those hidden while a beta feature is off. */
+    private var repositoryEntries: List<ExtensionIndexEntry> = emptyList()
+
     fun removeExtensionRepository(url: String) {
         if (extensionRepositoryJob?.isActive == true) return
         val next = container.settingsStore.extensionRepositories() - url
@@ -939,6 +991,7 @@ class MainViewModel(
         _state.update { it.copy(extensionRepositories = next, extensionRepositoryNames = container.settingsStore.extensionRepositoryNames(),
             hiddenExtensionRepositories = container.settingsStore.hiddenExtensionRepositories(),
             availableExtensions = it.availableExtensions.filterNot { entry -> entry.repositoryUrl == url }, extensionRepositoryUrl = draft) }
+        repositoryEntries = repositoryEntries.filterNot { entry -> entry.repositoryUrl == url }
     }
 
     fun renameExtensionRepository(url: String, name: String) {
@@ -985,16 +1038,22 @@ class MainViewModel(
         extensionRepositoryJob = viewModelScope.launch {
             _state.update { it.copy(extensionRepositoryLoading = true, message = if (silent) it.message else null) }
             try {
-                val entries = _state.value.availableExtensions.toMutableList()
+                val entries = repositoryEntries.toMutableList()
                 val saved = container.settingsStore.extensionRepositories().toMutableList()
                 val names = container.settingsStore.extensionRepositoryNames().toMutableMap()
                 val hidden = container.settingsStore.hiddenExtensionRepositories().toMutableSet()
                 val errors = mutableListOf<String>()
                 var added = false
+                var addedOnlyHiddenNovels = false
                 for (url in repositories) {
                     try {
                         val result = extensionDataSource.fetchExtensionIndex(url)
-                        if (url == submittedDraft) added = true
+                        if (url == submittedDraft) {
+                            added = true
+                            // A novel-only repository looks empty while the novel reader beta is off; say why.
+                            addedOnlyHiddenNovels = result.entries.isNotEmpty() &&
+                                result.entries.visibleForBeta(container.settingsStore.betaNovelReaderEnabled()).isEmpty()
+                        }
                         entries.removeAll { it.repositoryUrl == url || it.repositoryUrl == result.resolvedIndexUrl }
                         entries.addAll(result.entries)
                         saved.remove(url)
@@ -1020,12 +1079,18 @@ class MainViewModel(
                 container.settingsStore.saveHiddenExtensionRepositories(hidden)
                 val clearDraft = added && _state.value.extensionRepositoryUrl.trim() == submittedDraft
                 if (clearDraft) container.settingsStore.saveExtensionRepositoryUrl("")
+                repositoryEntries = latestExtensionsPerRepository(entries)
+                val visibleEntries = repositoryEntries.visibleForBeta(container.settingsStore.betaNovelReaderEnabled())
                 _state.update { it.copy(extensionRepositories = saved.distinct(),
                     extensionRepositoryNames = container.settingsStore.extensionRepositoryNames(),
                     hiddenExtensionRepositories = container.settingsStore.hiddenExtensionRepositories(),
                     extensionRepositoryUrl = if (clearDraft) "" else it.extensionRepositoryUrl,
-                    availableExtensions = latestExtensionsPerRepository(entries),
-                    message = if (silent) it.message else errors.firstOrNull() ?: if (added) string(R.string.sources_repository_added) else string(R.string.msg_loaded_extensions, entries.size)) }
+                    availableExtensions = visibleEntries,
+                    message = if (silent) it.message else errors.firstOrNull() ?: when {
+                        addedOnlyHiddenNovels -> string(R.string.beta_novel_repository_hidden)
+                        added -> string(R.string.sources_repository_added)
+                        else -> string(R.string.msg_loaded_extensions, visibleEntries.size)
+                    }) }
             } finally {
                 _state.update { it.copy(extensionRepositoryLoading = false) }
             }
@@ -1731,7 +1796,7 @@ class MainViewModel(
                 message = message,
             )
         }
-        reloadCatalogNavigation(store.catalogMode())
+        reloadCatalogNavigation(store.effectiveCatalogMode())
         _state.update { it.copy(message = message) }
         NewChapterCheckWork.update(container.application, store.newChapterChecksEnabled())
     }
@@ -2222,6 +2287,12 @@ class MainViewModel(
     }
 
     private fun loadBrowseMix(force: Boolean) {
+        // For you is MangaBaka's Mix, part of the MangaBaka beta.
+        if (!_state.value.betaMangaBakaEnabled) {
+            browseMixJob?.cancel()
+            _state.update { it.copy(browseForYou = emptyList(), browseForYouOpen = false, browseForYouRefreshing = false) }
+            return
+        }
         if (browseMixJob?.isActive == true && !force) return
         browseMixJob?.cancel()
         browseMixJob = viewModelScope.launch {
@@ -2314,7 +2385,7 @@ class MainViewModel(
                     perPage = BROWSE_LANDING_SECTION_SIZE,
                     accessToken = accessToken,
                     includeAdult = includeAdult,
-                    mode = snapshot.catalogMode,
+                    requestedMode = snapshot.catalogMode,
                 )
                 val landing = BrowseLandingData(
                     trending = remote.trending.map { it.withTitleLanguage(snapshot.anilistTitleLanguage) },
@@ -2405,7 +2476,7 @@ class MainViewModel(
                     genres = genres,
                     accessToken = container.tokenStore.accessToken(),
                     includeAdult = includeAdult,
-                    mode = mode,
+                    requestedMode = mode,
                     onTrendingLoaded = { trending ->
                         if (_state.value.showNsfwContent == includeAdult && _state.value.catalogMode == mode && trending.isNotEmpty()) {
                             val existingById = _state.value.homeTrending.associateBy(AnilistMedia::id)
@@ -2569,8 +2640,10 @@ class MainViewModel(
             _state.update { it.copy(catalogTaxonomyLoading = true) }
             try {
                 val settings = container.settingsStore
+                // MangaBaka tags only join the filters while its beta is on; the cached list stays for later.
+                val mangaBakaEnabled = settings.betaMangaBakaEnabled()
                 var alTags = settings.anilistTags()
-                var mbTags = withContext(Dispatchers.IO) { settings.mangaBakaTags() }
+                var mbTags = if (mangaBakaEnabled) withContext(Dispatchers.IO) { settings.mangaBakaTags() } else emptyList()
                 var publication = 0
                 suspend fun publish() {
                     val revision = ++publication
@@ -2593,7 +2666,7 @@ class MainViewModel(
                             }
                         }.onFailure { if (it is CancellationException) throw it else Log.w(TAG, "AniList taxonomy unavailable", it) }
                     }
-                    launch {
+                    if (mangaBakaEnabled) launch {
                         if (!force && mbTags.isNotEmpty() && System.currentTimeMillis() - settings.mangaBakaTagsCachedAtEpochMillis() <= cachePolicy.anilistTaxonomyTtlMillis) return@launch
                         runCatching { container.mangaBakaRepository.tags(forceRefresh = force) }.onSuccess { tags ->
                             if (tags.isNotEmpty()) {

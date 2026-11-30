@@ -18,7 +18,10 @@ import com.tankobun.core.model.CatalogMode
 
 @Composable
 internal fun CatalogNavigationSettings(mode: CatalogMode, onSelect: (CatalogMode) -> Unit) {
-    Text(tankobunString(R.string.catalog_navigation), style = MaterialTheme.typography.titleMedium)
+    Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+        Text(tankobunString(R.string.catalog_navigation), style = MaterialTheme.typography.titleMedium)
+        BetaBadge()
+    }
     Text(tankobunString(R.string.catalog_navigation_description), style = MaterialTheme.typography.bodySmall)
     Column(Modifier.fillMaxWidth().selectableGroup()) {
         CatalogMode.entries.forEach { option ->

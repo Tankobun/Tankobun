@@ -823,7 +823,7 @@
     <string name="app_tour_library_point_1">可按类型、格式、状态或国家搜索和筛选。</string>
     <string name="app_tour_library_point_2">书架内容增多后，可切换视图并使用批量选择。</string>
     <string name="app_tour_browse_title">发现下一部作品</string>
-    <string name="app_tour_browse_body">浏览使用 AniList 和 MangaBaka 元数据展示热门、趋势和可搜索的漫画。</string>
+    <string name="app_tour_browse_body">“浏览”使用 AniList 元数据展示热门、趋势和可搜索的漫画。</string>
     <string name="app_tour_browse_point_1">按标题搜索，或使用筛选器缩小结果范围。</string>
     <string name="app_tour_browse_point_2">打开漫画查看详情，然后将它加入书架。</string>
     <string name="app_tour_profile_title">快速了解阅读情况</string>
@@ -1318,4 +1318,26 @@
     <string name="chapter_groups_preferred">首选翻译组</string>
     <string name="chapter_groups_automatic">自动</string>
     <string name="chapter_groups_missing">当前列表中没有此翻译组的章节</string>
+    <string name="settings_beta">测试版功能</string>
+    <string name="settings_beta_subtitle">试用仍在测试中的功能。</string>
+    <string name="settings_beta_warning">这些功能仍在测试中，可能不完整、出现故障，或在未来版本中变更甚至移除。关闭后功能会重新隐藏，不会删除你的书库、阅读进度或设置。</string>
+    <string name="beta_badge">测试版</string>
+    <string name="beta_summary_off">全部关闭</string>
+    <string name="beta_novel_reader">小说阅读器</string>
+    <string name="beta_novel_reader_desc">小说来源（LNReader 插件和小说扩展）以及文字阅读器。关闭时，已安装的小说来源会被隐藏。</string>
+    <string name="beta_novel_reader_warning">小说阅读器仍在测试中。部分来源可能无法加载，章节文字、排版或阅读进度也可能出现异常。</string>
+    <string name="beta_mangabaka">MangaBaka 目录</string>
+    <string name="beta_mangabaka_desc">在首页、浏览和搜索中加入 MangaBaka 的作品和元数据，并提供“为你推荐”和可选的 MangaBaka 追踪。关闭时，Tankobun 只使用 AniList。</string>
+    <string name="beta_mangabaka_warning">MangaBaka 集成仍在测试中。首页和浏览可能加载较慢，部分作品的详情可能不完整，MangaBaka 追踪同步也可能失败。</string>
+    <string name="beta_cover_focus">封面按人脸取景</string>
+    <string name="beta_cover_focus_desc">在首页，被裁成横幅和卡片的封面会跟随角色的脸部，而不是图片中央。</string>
+    <string name="beta_cover_focus_warning">取景是在你的设备上根据每张封面的小尺寸副本估算的。部分封面可能找不到脸部，加载时裁剪位置也可能短暂移动。</string>
+    <string name="beta_enable_title">开启此测试版功能？</string>
+    <string name="beta_enable_reversible">你可以随时在“设置 &gt; 测试版功能”中关闭。</string>
+    <string name="beta_enable_confirm">开启</string>
+    <string name="beta_novel_sources_hidden">小说阅读器（测试版）关闭时，已安装的小说来源会被隐藏。在“设置 &gt; 测试版功能”中开启后即可使用。</string>
+    <string name="beta_novel_repository_hidden">已添加仓库。它只包含小说来源，在“设置 &gt; 测试版功能”中开启小说阅读器后才会显示。</string>
+    <string name="source_novel_beta">小说（测试版）</string>
+    <string name="browse_summary_anilist">AniList 漫画数据库</string>
+    <string name="settings_anilist_subtitle_accounts">管理同步和账号连接。</string>
 </resources>

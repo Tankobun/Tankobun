@@ -12,6 +12,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
+import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.BiasAlignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.layout.ContentScale
@@ -29,6 +30,9 @@ import com.tankobun.app.logic.focusVerticalBias
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
+
+/** Face-aware cropping is a beta feature; while it is off, covers keep the plain centered crop. */
+internal val LocalCoverFocusEnabled = staticCompositionLocalOf { false }
 
 /** A cover's interesting height (0 = top) and its width/height ratio. */
 internal data class CoverFocus(val focusY: Float, val aspectRatio: Float)
@@ -92,12 +96,13 @@ internal fun FocusedCoverImage(
     modifier: Modifier = Modifier,
     onError: (() -> Unit)? = null,
 ) {
-    val coverFocus = if (focus) rememberCoverFocus(url) else null
+    val focusEnabled = focus && LocalCoverFocusEnabled.current
+    val coverFocus = if (focusEnabled) rememberCoverFocus(url) else null
     BoxWithConstraints(modifier) {
         val boxAspect = if (maxHeight.value > 0f) maxWidth.value / maxHeight.value else 1f
         val imageAspect = coverFocus?.aspectRatio ?: DEFAULT_COVER_ASPECT
         val visibleFraction = (imageAspect / boxAspect).coerceIn(0f, 1f)
-        val targetBias = if (focus) {
+        val targetBias = if (focusEnabled) {
             focusVerticalBias(coverFocus?.focusY ?: DEFAULT_COVER_FOCUS, visibleFraction)
         } else {
             0f

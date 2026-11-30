@@ -15,8 +15,11 @@ internal class MangaBakaTracking(private val container: AppContainer) {
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
     private var flushJob: Job? = null
     private val dao get() = container.database.catalogDao()
+    // MangaBaka is a beta feature. While it is off, edits are not queued and pending ones wait until it is on again.
+    private val enabled get() = container.settingsStore.betaMangaBakaEnabled()
 
     suspend fun changed(entry: AnilistListEntry, progressOnly: Boolean = false, scoreFormat: AnilistScoreFormat = container.settingsStore.anilistScoreFormat()) {
+        if (!enabled) return
         val account = container.tokenStore.mangaBakaAccount() ?: return
         val payload = JSONObject().put("progress_chapter", entry.progress)
             .put("state", when(entry.status) { MediaStatus.CURRENT -> "reading"; MediaStatus.COMPLETED -> "completed"; MediaStatus.DROPPED -> "dropped"; MediaStatus.PAUSED -> "paused"; MediaStatus.REPEATING -> "rereading"; else -> "plan_to_read" })
@@ -35,13 +38,14 @@ internal class MangaBakaTracking(private val container: AppContainer) {
     }
 
     suspend fun deleted(mediaId: Int) {
+        if (!enabled) return
         val account = container.tokenStore.mangaBakaAccount() ?: return
         dao.queue(MangaBakaMutationEntity(account, mediaId, "delete", UUID.randomUUID().toString(), 0, 0L))
         schedule()
     }
 
     @Synchronized fun schedule() {
-        if (flushJob?.isActive == true) return
+        if (!enabled || flushJob?.isActive == true) return
         flushJob = scope.launch {
             delay(800L)
             do {
@@ -53,6 +57,7 @@ internal class MangaBakaTracking(private val container: AppContainer) {
     }
 
     suspend fun flush() = mutex.withLock {
+        if (!enabled) return@withLock
         val token = container.tokenStore.mangaBakaToken() ?: return@withLock
         val account = container.tokenStore.mangaBakaAccount() ?: return@withLock
         for (mutation in dao.pending(account).filter { it.retryAtEpochMillis <= System.currentTimeMillis() }.take(50)) {
@@ -75,6 +80,7 @@ internal class MangaBakaTracking(private val container: AppContainer) {
     suspend fun sync(): Int {
         flush()
         return mutex.withLock {
+            if (!enabled) return@withLock 0
             val token = container.tokenStore.mangaBakaToken() ?: return@withLock 0
             val account = container.tokenStore.mangaBakaAccount() ?: return@withLock 0
             var page = 1

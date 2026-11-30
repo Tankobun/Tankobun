@@ -17,7 +17,7 @@ internal fun MangaBakaSettings(state: TankobunUiState, viewModel: MainViewModel)
     var expanded by remember { mutableStateOf(false) }
     var token by remember { mutableStateOf("") }
     val uri = LocalUriHandler.current
-    SettingsGroupDivider("MangaBaka")
+    SettingsGroupDivider("MangaBaka", beta = true)
     Text(tankobunString(R.string.catalog_description), style = MaterialTheme.typography.bodySmall)
     TextButton(onClick = { expanded = !expanded }) {
         Text(state.mangaBakaAccountName ?: tankobunString(R.string.catalog_tracking_optional))
