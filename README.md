@@ -12,6 +12,9 @@
   Tankobun helps you keep a local or AniList-synced manga library, reading progress, sources, downloads, and backups in one beautiful app.
 </p>
 
+> [!IMPORTANT]
+> **New signing key in the next release.** It cannot be installed over any earlier version of Tankobun. Back up your library and settings, then reinstall once: [New APK signing key](docs/signing-change.md) ([Português](docs/signing-change.md#português-brasil) · [Español](docs/signing-change.md#español) · [简体中文](docs/signing-change.md#简体中文)).
+
 <p align="center">
   <img src="docs/mockups/v4/phone-home-studio.webp" width="34%" alt="Tankobun light Home on a phone with original fictional manga titles and artwork">
   <img src="docs/mockups/v4/tablet-home-studio.webp" width="60%" alt="Tankobun light adaptive Home on a tablet with original fictional manga titles and artwork">
@@ -125,7 +128,7 @@ The update manifest is only for official Tankobun app APK builds. It must not in
 
 Release APK updates must keep the same application id and signing lineage as the installed build, and each new release must use a higher `versionCode`.
 
-Official releases from 4.2.2 onward require the key rotation procedure in [Official APK signing](docs/release-signing.md).
+Official releases are signed in GitHub Actions as described in [Official APK signing](docs/release-signing.md). The release after 4.2.2 uses a new signing key, so every existing installation must back up and reinstall once: see [New APK signing key](docs/signing-change.md).
 
 Before offering an APK to Android's installer, Tankobun requires a valid SHA-256, checks any declared byte size, and verifies the archive's package, version code/name and signing continuity against the installed app. Forward signing-key rotation must be verified by Android. Manifest and APK requests require HTTPS on every redirect.
 
