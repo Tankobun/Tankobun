@@ -22,6 +22,7 @@ import androidx.work.OneTimeWorkRequestBuilder
 import androidx.work.PeriodicWorkRequestBuilder
 import androidx.work.WorkManager
 import androidx.work.WorkerParameters
+import com.tankobun.app.logic.isNovelSource
 import com.tankobun.app.source.SourceDataSource
 import com.tankobun.core.database.SourceBindingEntity
 import com.tankobun.core.database.SourceChapterEntity
@@ -162,6 +163,8 @@ internal class NewChapterChecker(
 
             val source = sourceCache.getOrPut(binding.sourceCacheKey()) {
                 resolveInstalledSource(bindingRow, installedExtensions)
+                    // Novel sources are hidden while the novel reader beta is off, so they are not checked either.
+                    ?.takeIf { container.settingsStore.betaNovelReaderEnabled() || !it.isNovelSource() }
             }
             if (source == null) {
                 skippedManga += 1

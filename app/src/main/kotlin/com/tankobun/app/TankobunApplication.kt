@@ -124,7 +124,9 @@ class AppContainer(application: Application) {
         application.getAppQuantityString(settingsStore.appLanguage(), id, quantity, *args)
 
     val catalogIdentity = com.tankobun.core.database.DatabaseCatalogIdentity(database)
-    val mangaBakaRepository = com.tankobun.core.mangabaka.MangaBakaRepository(okHttpClient, catalogIdentity)
+    val mangaBakaRepository = com.tankobun.core.mangabaka.MangaBakaRepository(
+        okHttpClient, catalogIdentity, enabled = { settingsStore.betaMangaBakaEnabled() },
+    )
 
     val anilistRepository = AnilistRepository(
         AnilistGraphQlClient(

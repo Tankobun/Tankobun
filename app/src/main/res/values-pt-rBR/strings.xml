@@ -1021,7 +1021,7 @@
     <string name="app_tour_library_point_1">Busque e filtre por gênero, formato, status ou país.</string>
     <string name="app_tour_library_point_2">Alterne a visualização e use a seleção em lote quando a estante crescer.</string>
     <string name="app_tour_browse_title">Descubra sua próxima leitura</string>
-    <string name="app_tour_browse_body">Explorar usa metadados do AniList e MangaBaka para mostrar mangás populares, em alta e disponíveis na busca.</string>
+    <string name="app_tour_browse_body">Explorar usa metadados do AniList para reunir mangás populares, em alta e pesquisáveis.</string>
     <string name="app_tour_browse_point_1">Pesquise por título ou refine os resultados com os filtros.</string>
     <string name="app_tour_browse_point_2">Abra um mangá para ver os detalhes e adicioná-lo à biblioteca.</string>
     <string name="app_tour_profile_title">Acompanhe sua leitura</string>
@@ -1320,4 +1320,26 @@
     <string name="chapter_groups_preferred">Grupo de tradução preferido</string>
     <string name="chapter_groups_automatic">Automático</string>
     <string name="chapter_groups_missing">Sem capítulos deste grupo na lista atual</string>
+    <string name="settings_beta">Recursos beta</string>
+    <string name="settings_beta_subtitle">Experimente recursos que ainda estão em teste.</string>
+    <string name="settings_beta_warning">Estes recursos ainda estão em teste. Podem estar incompletos, apresentar falhas, mudar ou sair em versões futuras. Ao desligar um recurso, ele volta a ficar oculto, sem apagar sua biblioteca, seu progresso de leitura ou suas configurações.</string>
+    <string name="beta_badge">BETA</string>
+    <string name="beta_summary_off">Todos desligados</string>
+    <string name="beta_novel_reader">Leitor de novels</string>
+    <string name="beta_novel_reader_desc">Fontes de novels (plugins do LNReader e extensões de novel) e o leitor de texto. Desligado, as fontes de novels instaladas ficam ocultas.</string>
+    <string name="beta_novel_reader_warning">O leitor de novels ainda está em teste. Algumas fontes podem não carregar, e o texto dos capítulos, o layout ou o progresso de leitura podem não se comportar como esperado.</string>
+    <string name="beta_mangabaka">Catálogo MangaBaka</string>
+    <string name="beta_mangabaka_desc">Adiciona títulos e metadados do MangaBaka ao Início, ao Explorar e à busca, a prateleira Para você e o rastreamento opcional no MangaBaka. Desligado, o Tankobun usa só o AniList.</string>
+    <string name="beta_mangabaka_warning">A integração com o MangaBaka ainda está em teste. O Início e o Explorar podem carregar mais devagar, alguns títulos podem aparecer com detalhes incompletos e a sincronização do rastreamento no MangaBaka pode falhar.</string>
+    <string name="beta_cover_focus">Capas enquadradas no rosto</string>
+    <string name="beta_cover_focus_desc">No Início, capas recortadas em banners e cards acompanham o rosto dos personagens em vez do meio da imagem.</string>
+    <string name="beta_cover_focus_warning">O enquadramento é estimado no seu aparelho a partir de uma cópia pequena de cada capa. Pode errar o rosto em algumas capas, e o recorte pode se mover um pouco enquanto carrega.</string>
+    <string name="beta_enable_title">Ativar este recurso beta?</string>
+    <string name="beta_enable_reversible">Você pode desligar a qualquer momento em Configurações &gt; Recursos beta.</string>
+    <string name="beta_enable_confirm">Ativar</string>
+    <string name="beta_novel_sources_hidden">As fontes de novels instaladas ficam ocultas enquanto o leitor de novels (beta) estiver desligado. Ative-o em Configurações &gt; Recursos beta para usá-las.</string>
+    <string name="beta_novel_repository_hidden">Repositório adicionado. Ele só tem fontes de novels, que aparecem depois que você ativar o leitor de novels em Configurações &gt; Recursos beta.</string>
+    <string name="source_novel_beta">Novel (beta)</string>
+    <string name="browse_summary_anilist">Banco de mangás do AniList</string>
+    <string name="settings_anilist_subtitle_accounts">Gerencie sincronização e conexão da conta.</string>
 </resources>

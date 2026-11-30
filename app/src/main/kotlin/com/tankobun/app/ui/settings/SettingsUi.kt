@@ -503,6 +503,7 @@ internal fun SettingsDetailContent(
         SettingsRoute.DOWNLOADS -> DownloadsSettingsScreen(state, viewModel, modifier)
         SettingsRoute.CUSTOM_LISTS -> CustomListsSettingsScreen(state, viewModel, modifier)
         SettingsRoute.BACKUPS -> BackupsSettingsScreen(state, viewModel, modifier)
+        SettingsRoute.BETA -> BetaFeaturesSettingsScreen(state, viewModel, modifier)
         SettingsRoute.ABOUT -> AboutSettingsScreen(
             state = state,
             viewModel = viewModel,
@@ -565,10 +566,13 @@ internal fun AniListSettingsScreen(
     val context = LocalContext.current
     SettingsDetailPanel(
         title = tankobunString(R.string.catalog_accounts),
-        subtitle = tankobunString(R.string.settings_anilist_subtitle),
+        subtitle = tankobunString(
+            if (state.betaMangaBakaEnabled) R.string.settings_anilist_subtitle else R.string.settings_anilist_subtitle_accounts,
+        ),
         modifier = modifier,
     ) {
-        CatalogNavigationSettings(state.catalogMode, viewModel::setCatalogMode)
+        // Choosing a navigation catalog only matters with MangaBaka, a beta feature.
+        if (state.betaMangaBakaEnabled) CatalogNavigationSettings(state.catalogMode, viewModel::setCatalogMode)
         if (!state.loggedIn) {
             LibraryConnectPrompt(
                 clientConfigured = state.clientConfigured,
@@ -594,7 +598,7 @@ internal fun AniListSettingsScreen(
                 label = { Text(tankobunString(R.string.library_mode_anilist)) },
             )
         }
-        MangaBakaSettings(state, viewModel)
+        if (state.betaMangaBakaEnabled) MangaBakaSettings(state, viewModel)
         SettingsGroupDivider(label = "AniList")
         Text(tankobunString(R.string.settings_connection), style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
         TankobunPanel(
@@ -773,7 +777,7 @@ private fun ProfileStatsSections(
 }
 
 @Composable
-internal fun SettingsGroupDivider(label: String) {
+internal fun SettingsGroupDivider(label: String, beta: Boolean = false) {
     Row(
         modifier = Modifier
             .fillMaxWidth()
@@ -786,6 +790,7 @@ internal fun SettingsGroupDivider(label: String) {
             style = LocalTankobunStyle.current.typography.sectionLabel,
             color = LocalTankobunStyle.current.colors.accent,
         )
+        if (beta) BetaBadge()
         Box(
             modifier = Modifier
                 .weight(1f)

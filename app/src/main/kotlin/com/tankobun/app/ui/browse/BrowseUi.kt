@@ -1156,7 +1156,8 @@ internal fun browseSummary(state: TankobunUiState): String {
     if (selectedSortLabel != defaultSortLabel) {
         parts += tankobunString(R.string.browse_summary_sort, selectedSortLabel)
     }
-    return parts.ifEmpty { listOf(tankobunString(R.string.browse_summary_default)) }.joinToString(" / ")
+    val defaultSummary = if (state.betaMangaBakaEnabled) R.string.browse_summary_default else R.string.browse_summary_anilist
+    return parts.ifEmpty { listOf(tankobunString(defaultSummary)) }.joinToString(" / ")
 }
 
 @Composable

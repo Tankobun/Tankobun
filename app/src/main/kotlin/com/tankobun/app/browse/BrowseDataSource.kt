@@ -91,9 +91,12 @@ internal class BrowseDataSource(
         val staffName = snapshot.browseStaffName?.trim().orEmpty()
         val accessToken = container.tokenStore.accessToken()
         val filters = snapshot.catalogTaxonomy.plan(snapshot.browseGenres, snapshot.browseTags)
-        val hasStaffFilters = staffName.isNotBlank() && (snapshot.browseGenres.isNotEmpty() || snapshot.browseTags.isNotEmpty() ||
+        // Without the MangaBaka beta, AniList answers every search, as before: staff results ignore
+        // filters and filters AniList does not know are dropped instead of leaving no catalog.
+        val mangaBakaEnabled = container.settingsStore.betaMangaBakaEnabled()
+        val hasStaffFilters = mangaBakaEnabled && staffName.isNotBlank() && (snapshot.browseGenres.isNotEmpty() || snapshot.browseTags.isNotEmpty() ||
             snapshot.browseSelection.isActive)
-        val primary: (suspend () -> AnilistMediaPage)? = if (!filters.canQueryAniList || hasStaffFilters) null else { { when {
+        val primary: (suspend () -> AnilistMediaPage)? = if ((!filters.canQueryAniList && mangaBakaEnabled) || hasStaffFilters) null else { { when {
             staffName.isNotBlank() -> container.anilistRepository.staffMangaPage(
                 staffName = staffName,
                 sort = snapshot.effectiveBrowseSort(),
@@ -122,7 +125,7 @@ internal class BrowseDataSource(
                 includeAdult = snapshot.showNsfwContent,
             )
         } } }
-        return container.catalog.search(mode = snapshot.catalogMode, primary = primary, secondary = {
+        return container.catalog.search(requestedMode = snapshot.catalogMode, primary = primary, secondary = {
             val mbTaxonomyKnown = snapshot.catalogTaxonomy.tags.any { it.mangaBakaId != null }
             if (!filters.canQueryMangaBaka && mbTaxonomyKnown) return@search AnilistMediaPage(emptyList(), page, false)
             container.mangaBakaRepository.search(query = query, page = page, limit = BROWSE_RESULTS_PAGE_SIZE,

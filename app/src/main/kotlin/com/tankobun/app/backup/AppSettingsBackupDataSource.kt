@@ -47,7 +47,7 @@ internal class AppSettingsBackupDataSource(
             checkNotNull(output) { "Could not open backup destination" }
             output.write(payload.toByteArray(Charsets.UTF_8))
         }
-        snapshot.allInstalledSources.map { it.packageName }.distinct().size
+        snapshot.backedUpSources().map { it.packageName }.distinct().size
     }
 
     suspend fun writeScheduledBackup(folderUri: Uri, snapshot: TankobunUiState): Int = withContext(Dispatchers.IO) {
@@ -110,7 +110,8 @@ internal class AppSettingsBackupDataSource(
             .put("showAppStatusBar", snapshot.showAppStatusBar)
             .put("dockAlignment", snapshot.dockAlignment.name)
             .put("dockIndicatorAnimation", snapshot.dockIndicatorAnimation.name)
-            .put("catalogMode", snapshot.catalogMode.name)
+            // The saved preference, not the AniList-only mode in effect while the MangaBaka beta is off.
+            .put("catalogMode", container.settingsStore.catalogMode().name)
             .put("libraryMode", snapshot.libraryMode.name)
             .put("libraryViewMode", snapshot.libraryViewMode.name)
             .put("libraryCoverColumns", snapshot.libraryCoverColumns)
@@ -156,14 +157,14 @@ internal class AppSettingsBackupDataSource(
             .put("installedExtensions", installedExtensionsJson(snapshot))
 
     private fun novelPluginPreferences(snapshot: TankobunUiState): JSONObject = JSONObject().apply {
-        snapshot.allInstalledSources.map { it.packageName }.distinct()
+        snapshot.backedUpSources().map { it.packageName }.distinct()
             .filter { it.startsWith(com.tankobun.core.extensions.novel.LNREADER_PACKAGE_PREFIX) }
             .forEach { packageName -> put(packageName, com.tankobun.core.extensions.novel.LnReaderSettingsStore(container.application, packageName).backupValues()) }
     }
 
     private fun installedExtensionsJson(snapshot: TankobunUiState): JSONArray {
         val repositoryByPackage = snapshot.availableExtensions.associateBy { it.packageName }
-        return snapshot.allInstalledSources
+        return snapshot.backedUpSources()
             .groupBy { it.packageName }
             .toSortedMap(String.CASE_INSENSITIVE_ORDER)
             .map { (packageName, sources) ->
@@ -488,3 +489,6 @@ private fun JSONArray?.orEmptyObjectsAndValues(): List<Any> {
     if (this == null) return emptyList()
     return (0 until length()).mapNotNull { index -> opt(index) }
 }
+
+/** Sources hidden while a beta feature is off are still installed, so backups keep them. */
+private fun TankobunUiState.backedUpSources() = allInstalledSources + betaHiddenSources

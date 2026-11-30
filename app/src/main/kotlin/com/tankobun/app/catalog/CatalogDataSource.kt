@@ -12,6 +12,8 @@ import kotlinx.coroutines.sync.withPermit
 /** Navigation follows the preference; linked titles retain the richest available presentation. */
 internal class CatalogDataSource(private val container: AppContainer) {
     @Volatile private var aniListRetryAt = 0L
+    /** MangaBaka is a beta feature; while it is off, navigation uses AniList alone. */
+    private val mangaBakaEnabled get() = container.settingsStore.betaMangaBakaEnabled()
 
     private suspend fun <T> aniList(block: suspend () -> T): T? {
         if (System.currentTimeMillis() < aniListRetryAt) return null
@@ -23,11 +25,13 @@ internal class CatalogDataSource(private val container: AppContainer) {
         primary: (suspend () -> AnilistMediaPage)?,
         secondary: suspend () -> AnilistMediaPage,
         page: Int,
-        mode: CatalogMode,
+        requestedMode: CatalogMode,
     ): AnilistMediaPage {
+        val useMangaBaka = mangaBakaEnabled
+        val mode = if (useMangaBaka) requestedMode else CatalogMode.ANILIST
         val (main, additional) = navigationCatalogs(mode,
             aniList = { primary?.let { aniList { it() } } },
-            mangaBaka = { optional { secondary() } },
+            mangaBaka = { if (useMangaBaka) optional { secondary() } else null },
             supplementWaitMillis = if (mode == CatalogMode.COMBINED) 12_000L else 4_000L,
             hasContent = { it.media.isNotEmpty() },
         )
@@ -50,6 +54,7 @@ internal class CatalogDataSource(private val container: AppContainer) {
         val cached = container.database.mediaDao().cachedMedia(mediaId)?.toModel()
         val remoteId = container.catalogIdentity.anilistId(mediaId)
         val extra = async {
+            if (!mangaBakaEnabled) return@async null
             optional {
                 val linked = cached?.mangaBakaId ?: container.database.catalogDao().byLocalId(mediaId)?.mangaBakaId
                     ?: remoteId?.let { container.mangaBakaRepository.findByAniList(it)?.mangaBakaId }
@@ -67,7 +72,7 @@ internal class CatalogDataSource(private val container: AppContainer) {
 
     suspend fun recommendations(mediaId: Int, page: Int, accessToken: String?, preloaded: AnilistRecommendationPage? = null): AnilistRecommendationPage = coroutineScope {
         val supplemental = async {
-            if (page != 1) return@async emptyList<AnilistRecommendation>()
+            if (page != 1 || !mangaBakaEnabled) return@async emptyList<AnilistRecommendation>()
             optional {
                 val mb = container.database.catalogDao().byLocalId(mediaId)?.mangaBakaId
                     ?: container.catalogIdentity.anilistId(mediaId)?.let { container.mangaBakaRepository.findByAniList(it)?.mangaBakaId }
@@ -109,7 +114,7 @@ internal class CatalogDataSource(private val container: AppContainer) {
         visible.map { original -> async {
             val al = primary[original.id]
             val hasPresentation = al?.let { it.bannerImage != null || it.mainCharacterImage != null || it.characterImages.isNotEmpty() } == true
-            val mb = if (hasPresentation) null else permits.withPermit {
+            val mb = if (hasPresentation || !mangaBakaEnabled) null else permits.withPermit {
                 optional { container.mangaBakaRepository.artwork(original, includeAdult) }
             }
             (al ?: mb)?.withFallbackDetails(mb)?.withFallbackDetails(original)
@@ -117,10 +122,12 @@ internal class CatalogDataSource(private val container: AppContainer) {
     }
 
     suspend fun homeFeed(
-        genres: List<String>, accessToken: String?, includeAdult: Boolean, mode: CatalogMode,
+        genres: List<String>, accessToken: String?, includeAdult: Boolean, requestedMode: CatalogMode,
         onTrendingLoaded: (List<AnilistMedia>) -> Unit = {},
         onGenreHighlightsLoaded: (List<AnilistGenreHighlight>) -> Unit = {},
     ): AnilistHomeFeed {
+        val useMangaBaka = mangaBakaEnabled
+        val mode = if (useMangaBaka) requestedMode else CatalogMode.ANILIST
         suspend fun fromAniList() = aniList {
             container.anilistRepository.homeCandidates(genres, accessToken, includeAdult) { candidates ->
                 if (mode == CatalogMode.ANILIST) {
@@ -130,7 +137,7 @@ internal class CatalogDataSource(private val container: AppContainer) {
             }
         }
         var taxonomy = CatalogTaxonomy.Empty
-        suspend fun fromMangaBaka(): HomeGenreCandidates? = optional {
+        suspend fun fromMangaBaka(): HomeGenreCandidates? = if (!useMangaBaka) null else optional {
             val settings = container.settingsStore
             val cachedTags = settings.mangaBakaTags()
             val tags = if (cachedTags.isNotEmpty() && System.currentTimeMillis() - settings.mangaBakaTagsCachedAtEpochMillis() < 7 * 24 * 60 * 60_000L) {
@@ -177,11 +184,13 @@ internal class CatalogDataSource(private val container: AppContainer) {
         return candidates.feed(genres).withHomeTrendingLimit()
     }
 
-    suspend fun browseLanding(perPage: Int, accessToken: String?, includeAdult: Boolean, mode: CatalogMode): AnilistBrowseLanding {
+    suspend fun browseLanding(perPage: Int, accessToken: String?, includeAdult: Boolean, requestedMode: CatalogMode): AnilistBrowseLanding {
+        val useMangaBaka = mangaBakaEnabled
+        val mode = if (useMangaBaka) requestedMode else CatalogMode.ANILIST
         suspend fun fromAniList() = aniList { container.anilistRepository.browseLanding(perPage, accessToken, includeAdult) }
         // Four searches share MangaBaka's 2.2 s request spacing, also with Home.
         // Give that queue time to finish instead of consistently dropping it from Combined.
-        suspend fun fromMangaBaka(): AnilistBrowseLanding? = optional(timeoutMillis = 20_000L) {
+        suspend fun fromMangaBaka(): AnilistBrowseLanding? = if (!useMangaBaka) null else optional(timeoutMillis = 20_000L) {
             coroutineScope {
                 val trending = async { container.mangaBakaRepository.search(sort = "trending_7d", limit = perPage, includeAdult = includeAdult).media }
                 val popular = async { container.mangaBakaRepository.search(sort = "popularity_asc", limit = perPage, includeAdult = includeAdult).media }

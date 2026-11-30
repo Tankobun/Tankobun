@@ -250,6 +250,7 @@ internal enum class SettingsRoute {
     ANILIST,
     CUSTOM_LISTS,
     BACKUPS,
+    BETA,
     ABOUT,
     SOURCES,
     SOURCE_REPOSITORY,
@@ -269,6 +270,7 @@ internal val SettingsDetailRoutes = listOf(
     SettingsRoute.DOWNLOADS,
     SettingsRoute.CUSTOM_LISTS,
     SettingsRoute.BACKUPS,
+    SettingsRoute.BETA,
     SettingsRoute.ABOUT,
 )
 
@@ -286,6 +288,7 @@ internal fun SettingsRoute.settingsTitle(): String =
         SettingsRoute.ANILIST -> tankobunString(R.string.catalog_accounts)
         SettingsRoute.CUSTOM_LISTS -> tankobunString(R.string.settings_custom_lists)
         SettingsRoute.BACKUPS -> tankobunString(R.string.settings_backups)
+        SettingsRoute.BETA -> tankobunString(R.string.settings_beta)
         SettingsRoute.ABOUT -> tankobunString(R.string.common_about)
         SettingsRoute.SOURCES, SettingsRoute.SOURCE_REPOSITORY -> tankobunString(R.string.settings_sources)
     }
@@ -303,6 +306,7 @@ internal fun SettingsRoute.pageIcon(): ImageVector =
         SettingsRoute.ANILIST -> TankobunIcons.Link
         SettingsRoute.CUSTOM_LISTS -> TankobunIcons.FormatListBulleted
         SettingsRoute.BACKUPS -> TankobunIcons.Backup
+        SettingsRoute.BETA -> TankobunIcons.Flask
         SettingsRoute.ABOUT -> TankobunIcons.Info
         SettingsRoute.SOURCES, SettingsRoute.SOURCE_REPOSITORY -> TankobunIcons.Extension
     }
@@ -883,7 +887,10 @@ internal fun TankobunScaffold(
         }
     }
 
-    CompositionLocalProvider(LocalTankobunChromeInsets provides chromeInsets) {
+    CompositionLocalProvider(
+        LocalTankobunChromeInsets provides chromeInsets,
+        com.tankobun.app.ui.components.LocalCoverFocusEnabled provides state.betaCoverFocusEnabled,
+    ) {
         Scaffold(
             containerColor = routeBackdropColor,
             contentWindowInsets = WindowInsets(0.dp),

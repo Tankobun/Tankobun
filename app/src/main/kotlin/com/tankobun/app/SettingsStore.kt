@@ -23,6 +23,28 @@ class SettingsStore(context: Context) {
         preferences.edit().putString("catalog.navigation.mode", mode.name).apply()
     }
 
+    /** The saved navigation catalog only applies while the MangaBaka beta is on. */
+    fun effectiveCatalogMode(): CatalogMode = if (betaMangaBakaEnabled()) catalogMode() else CatalogMode.ANILIST
+
+    // Beta features are off by default and stay out of settings backups, so a restore never turns one on.
+    fun betaNovelReaderEnabled(): Boolean = preferences.getBoolean("beta.novel.reader", false)
+
+    fun saveBetaNovelReaderEnabled(enabled: Boolean) {
+        preferences.edit().putBoolean("beta.novel.reader", enabled).apply()
+    }
+
+    fun betaMangaBakaEnabled(): Boolean = preferences.getBoolean("beta.mangabaka", false)
+
+    fun saveBetaMangaBakaEnabled(enabled: Boolean) {
+        preferences.edit().putBoolean("beta.mangabaka", enabled).apply()
+    }
+
+    fun betaCoverFocusEnabled(): Boolean = preferences.getBoolean("beta.cover.focus", false)
+
+    fun saveBetaCoverFocusEnabled(enabled: Boolean) {
+        preferences.edit().putBoolean("beta.cover.focus", enabled).apply()
+    }
+
     fun cachePreferences(): CachePreferences = CachePreferences(
         readerLimitMiB = preferences.getInt("cache.reader.limit.mib", 2048),
         prefetchPages = preferences.getInt("cache.reader.prefetch.pages", 6),

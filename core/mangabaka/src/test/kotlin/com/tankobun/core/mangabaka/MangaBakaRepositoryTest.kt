@@ -15,6 +15,22 @@ class MangaBakaRepositoryTest {
     private fun response(body: String) = MockResponse.Builder().code(200).body(body).build()
     private fun repository(server: MockWebServer) = MangaBakaRepository(OkHttpClient(), baseUrl = server.url("/").toString())
 
+    @Test fun aDisabledRepositoryNeverContactsMangaBakaAndResumesWhenEnabled() = runTest {
+        MockWebServer().use { server ->
+            server.start()
+            var enabled = false
+            val repo = MangaBakaRepository(OkHttpClient(), baseUrl = server.url("/").toString(), enabled = { enabled })
+            assertTrue(runCatching { repo.search(query = "garden") }.exceptionOrNull() is MangaBakaDisabledException)
+            assertTrue(runCatching { repo.profile("token") }.exceptionOrNull() is MangaBakaDisabledException)
+            assertTrue(runCatching { repo.updateTracking("token", 82, "{}") }.exceptionOrNull() is MangaBakaDisabledException)
+            assertEquals(0, server.requestCount)
+            enabled = true
+            server.enqueue(response("""{"data":[],"pagination":{"next":null}}"""))
+            assertTrue(repo.search(query = "garden").media.isEmpty())
+            assertEquals(1, server.requestCount)
+        }
+    }
+
     @Test fun homeArtworkLoadsTheLargeCoverAndBannerWithoutRepeatingTheSearch() = runTest {
         MockWebServer().use { server ->
             server.start()

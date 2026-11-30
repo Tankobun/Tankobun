@@ -48,6 +48,12 @@ data class LocalReadingActivity(
 )
 
 data class TankobunUiState(
+    /** Beta features, off by default and turned on in Settings > Beta features. */
+    val betaNovelReaderEnabled: Boolean = false,
+    val betaMangaBakaEnabled: Boolean = false,
+    val betaCoverFocusEnabled: Boolean = false,
+    /** Installed novel sources hidden while the novel reader beta is off; kept so backups still include them. */
+    val betaHiddenSources: List<SourceDescriptor> = emptyList(),
     val mangaBakaAccountName: String? = null,
     val mangaBakaBusy: Boolean = false,
     val loggedIn: Boolean = false,
