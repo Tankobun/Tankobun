@@ -6,7 +6,7 @@ The minimum Android version is Android 10 (API 29).
 |---|---|---|
 | Up to 4.2.1 | `52aee0b1f34ffa3c8277f2099c5e447ef18df36d7ed1d4e33ba7acc8b91a77c8` | Original key, APK Signature Scheme v2 |
 | 4.2.2 | `e70be3de98b77f0951f523e881b5482a0f0184a16804f37444436f0e6dcfa720` | Rotated from the original key; this key was lost |
-| After 4.2.2 | Pinned in the `TANKOBUN_RELEASE_CERT_SHA256` repository variable | Kept in the repository secrets |
+| After 4.2.2 | `72c0a03595ef5e7b75c3f6b2c9c48ae277800e57d245b9486b7ad574c41c767f` | Kept in the repository secrets and pinned in the `TANKOBUN_RELEASE_CERT_SHA256` variable |
 
 Because the 4.2.2 key was lost, no existing installation can update in place to the first release with the new key: every user backs up and reinstalls once. [New APK signing key](signing-change.md) explains this to users. No rotation lineage is used, since most installations are on 4.2.2 and its key cannot sign one.
 
