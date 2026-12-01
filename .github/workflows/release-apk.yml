@@ -99,7 +99,7 @@ jobs:
             fi
             echo "::warning title=Missing AniList client id::This validation build has no AniList client id."
           fi
-          ./gradlew --no-daemon :app:assembleRelease
+          bash ./gradlew --no-daemon :app:assembleRelease
 
       - name: Sign and verify APK
         env:
