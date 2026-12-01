@@ -428,6 +428,11 @@ private fun AppUpdatesContent(
             style = MaterialTheme.typography.bodySmall,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
         )
+        Text(
+            tankobunString(R.string.about_update_obtainium),
+            style = MaterialTheme.typography.bodySmall,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+        )
         if (state.appUpdateCheckInProgress || state.appUpdateDownloadInProgress) {
             LinearProgressIndicator(modifier = Modifier.fillMaxWidth())
         }
@@ -507,12 +512,14 @@ private fun ChangelogList(title: String, items: List<String>) {
 private fun currentVersionChangelog(context: Context, language: AppLanguage): List<String> {
     val localized = context.withAppLanguage(language)
     return listOf(
-        localized.getString(R.string.about_changelog_v42_extensions),
-        localized.getString(R.string.about_changelog_v42_cache),
-        localized.getString(R.string.about_changelog_v42_anilist),
-        localized.getString(R.string.about_changelog_v42_chapters),
-        localized.getString(R.string.about_changelog_v42_security),
-        localized.getString(R.string.about_changelog_v42_interface),
+        localized.getString(R.string.about_changelog_v43_signing),
+        localized.getString(R.string.about_changelog_v43_extensions),
+        localized.getString(R.string.about_changelog_v43_translations),
+        localized.getString(R.string.about_changelog_v43_filters),
+        localized.getString(R.string.about_changelog_v43_home),
+        localized.getString(R.string.about_changelog_v43_chapters),
+        localized.getString(R.string.about_changelog_v43_security),
+        localized.getString(R.string.about_changelog_v43_beta),
     )
 }
 

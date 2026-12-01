@@ -6,7 +6,7 @@ The minimum Android version is Android 10 (API 29).
 |---|---|---|
 | Up to 4.2.1 | `52aee0b1f34ffa3c8277f2099c5e447ef18df36d7ed1d4e33ba7acc8b91a77c8` | Original key, APK Signature Scheme v2 |
 | 4.2.2 | `e70be3de98b77f0951f523e881b5482a0f0184a16804f37444436f0e6dcfa720` | Rotated from the original key; this key was lost |
-| After 4.2.2 | `72c0a03595ef5e7b75c3f6b2c9c48ae277800e57d245b9486b7ad574c41c767f` | Kept in the repository secrets and pinned in the `TANKOBUN_RELEASE_CERT_SHA256` variable |
+| 4.3 and later | `72c0a03595ef5e7b75c3f6b2c9c48ae277800e57d245b9486b7ad574c41c767f` | Kept in the repository secrets and pinned in the `TANKOBUN_RELEASE_CERT_SHA256` variable |
 
 Because the 4.2.2 key was lost, no existing installation can update in place to the first release with the new key: every user backs up and reinstalls once. [New APK signing key](signing-change.md) explains this to users. No rotation lineage is used, since most installations are on 4.2.2 and its key cannot sign one.
 
@@ -40,13 +40,13 @@ Official APKs are built and signed by the **Release APK** GitHub Actions workflo
 3. The workflow builds an unsigned release APK with the AniList client id and the default update address `https://tankobun.github.io/Tankobun/updates.json`. It leaves all `tankobunRelease*` Gradle properties unset.
 4. `signing/sign-release-apk.sh` refuses any key whose certificate differs from `TANKOBUN_RELEASE_CERT_SHA256`, aligns the APK, signs it with APK Signature Scheme v2 and v3 and verifies it for API 29–32 and 33–36. The run summary lists the version, size and SHA-256 for the update manifests.
 5. Download the `tankobun-<version>` artifact and test installing it over the previous official release without uninstalling, checking that user data remains available. For the first release with the new key, test the backup, uninstall, install and restore steps from [New APK signing key](signing-change.md) instead.
-6. Publish only that signed APK. Create the GitHub release by hand, update both update manifests with its exact size and SHA-256, and update the website and release notes.
+6. Publish only that signed APK. Create the GitHub release by hand with the tag `v<versionName>` and the APK attached as `tankobun-<versionName>.apk`, so the website, the update manifests and apps such as Obtainium find it. Then update both update manifests with its exact size and SHA-256, and update the website and release notes.
 
 Pull requests that change the workflow or `signing/` run the same build and signing checks without uploading the APK.
 
 The Gradle single-keystore signing configuration (`tankobunRelease*` properties) is suitable for independent builds. Official APKs come only from the workflow.
 
-## First release with the new key
+## First release with the new key (4.3)
 
 Installed apps can only be told through the update manifest. Versions 4.0.0 to 4.2.2 check it at most once a day without any notification, and show it only in **Settings → About**: "Version X is available", the update's changelog in the app language (`pt-BR`, `es`, `zh-CN`, falling back to `en`), **Download update** and **Open release notes** (`releaseUrl`). `mandatory` is parsed but not shown. The manifest entry must have a higher `versionCode` than the installed app, so publish it only with the new release.
 

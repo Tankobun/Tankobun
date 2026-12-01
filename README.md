@@ -13,7 +13,7 @@
 </p>
 
 > [!IMPORTANT]
-> **New signing key in the next release.** It cannot be installed over any earlier version of Tankobun. Back up your library and settings, then reinstall once: [New APK signing key](docs/signing-change.md) ([Português](docs/signing-change.md#português-brasil) · [Español](docs/signing-change.md#español) · [简体中文](docs/signing-change.md#简体中文)).
+> **Tankobun 4.3 uses a new signing key.** It cannot be installed over any earlier version of Tankobun. Back up your library and settings, then reinstall once: [New APK signing key](docs/signing-change.md) ([Português](docs/signing-change.md#português-brasil) · [Español](docs/signing-change.md#español) · [简体中文](docs/signing-change.md#简体中文)).
 
 <p align="center">
   <img src="docs/mockups/v4/phone-home-studio.webp" width="34%" alt="Tankobun light Home on a phone with original fictional manga titles and artwork">
@@ -136,7 +136,7 @@ The update manifest is only for official Tankobun app APK builds. It must not in
 
 Release APK updates must keep the same application id and signing lineage as the installed build, and each new release must use a higher `versionCode`.
 
-Official releases are signed in GitHub Actions as described in [Official APK signing](docs/release-signing.md). The release after 4.2.2 uses a new signing key, so every existing installation must back up and reinstall once: see [New APK signing key](docs/signing-change.md).
+Official releases are signed in GitHub Actions as described in [Official APK signing](docs/release-signing.md). Version 4.3 uses a new signing key, so every existing installation must back up and reinstall once: see [New APK signing key](docs/signing-change.md).
 
 Before offering an APK to Android's installer, Tankobun requires a valid SHA-256, checks any declared byte size, and verifies the archive's package, version code/name and signing continuity against the installed app. Forward signing-key rotation must be verified by Android. Manifest and APK requests require HTTPS on every redirect.
 
@@ -147,6 +147,8 @@ https://tankobun.github.io/Tankobun/updates.json
 ```
 
 The app checks this manifest quietly at most once per day and also offers a manual check in Settings > About. Android still asks the user to confirm installation of downloaded APK updates.
+
+Updating inside the app is optional. Every official APK is attached to its [GitHub release](https://github.com/Tankobun/Tankobun/releases), so apps that follow GitHub releases, such as [Obtainium](https://github.com/ImranR98/Obtainium), can install and update Tankobun instead. In Obtainium, add `https://github.com/Tankobun/Tankobun` as the app source, or open [Add to Obtainium](https://apps.obtainium.imranr.dev/redirect.html?r=obtainium://add/https://github.com/Tankobun/Tankobun) on the phone. Android still checks that each update is signed with the same key as the installed app, so the one-time reinstall for 4.3 applies there too.
 
 The published manifest for official builds is stored as `docs/updates.json` and is served by GitHub Pages at the URL above.
 
