@@ -1154,6 +1154,15 @@
     <string name="about_changelog_v42_chapters">A checagem diária de capítulos agora inclui apenas Lendo. Abrir os detalhes atualiza listas de capítulos com mais de um dia; o recarregamento manual continua disponível.</string>
     <string name="about_changelog_v42_security">Mais proteção na confiança em extensões, importação de backups e recomendações, validação do login e envio de alterações pendentes entre contas.</string>
     <string name="about_changelog_v42_interface">Navegação da biblioteca e preservação do estado das telas refinadas, com todas as novas mensagens traduzidas nos quatro idiomas suportados.</string>
+    <string name="about_update_obtainium">Você não precisa atualizar por aqui. Apps que acompanham as releases do GitHub, como o Obtainium, podem instalar as novas versões a partir de github.com/Tankobun/Tankobun.</string>
+    <string name="about_changelog_v43_signing">Os APKs oficiais agora são gerados e assinados pelo próprio projeto com uma chave nova. Quem vinha da 4.2.2 ou anterior precisou reinstalar uma vez; as próximas atualizações instalam normalmente, por aqui ou com apps como o Obtainium.</string>
+    <string name="about_changelog_v43_extensions">Gerencie vários repositórios de extensões, com nomes e visibilidade mantidos nas configurações e nos backups. Extensões novas ficam guardadas dentro do Tankobun, as já instaladas podem ser trazidas para dentro e as atualizações podem ser feitas em lote.</string>
+    <string name="about_changelog_v43_translations">A lista de capítulos mostra os créditos de tradução informados pelas extensões, e Traduções pode priorizar um grupo preferido sem esconder os capítulos de outros grupos.</string>
+    <string name="about_changelog_v43_filters">Os filtros de busca aceitam vários formatos, status, países e intervalos de ano de publicação, em janelas mais estáveis.</string>
+    <string name="about_changelog_v43_home">A Home mostra cinco destaques com capas e artes maiores, não repete títulos entre gêneros, e Continuar lendo abre os detalhes quando a fonte não está disponível.</string>
+    <string name="about_changelog_v43_chapters">A ordem dos capítulos continua certa quando só alguns têm volume, o que também corrige próximo, anterior e primeiro capítulo.</string>
+    <string name="about_changelog_v43_security">Repositórios de extensões, arquivos de extensões e atualizações do app exigem HTTPS, a identidade de assinatura dos repositórios é lembrada e os tokens de login são guardados com mais segurança.</string>
+    <string name="about_changelog_v43_beta">Nova página Configurações &gt; Recursos beta. O leitor de novels, o catálogo MangaBaka e as capas enquadradas no rosto vêm desligados e podem ser ativados lá.</string>
     <string name="sources_trust_section">Revisão pendente</string>
     <string name="sources_trust_group_hint">Revise estas extensões instaladas antes de ativá-las. As fontes selecionadas nos mangás são mantidas.</string>
     <string name="sources_trust_status">Revisão necessária</string>

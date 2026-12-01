@@ -1152,6 +1152,15 @@
     <string name="about_changelog_v42_chapters">每日章节检查仅包含“阅读中”的作品。打开漫画详情时会更新超过一天的章节列表，也可随时手动重新加载。</string>
     <string name="about_changelog_v42_security">加强扩展信任、备份与推荐导入、登录验证，以及防止待同步更改被发送到其他账号的保护。</string>
     <string name="about_changelog_v42_interface">优化书架导航和页面状态保留，所有新增界面消息均已翻译为四种支持的语言。</string>
+    <string name="about_update_obtainium">你不必在这里更新。Obtainium 等跟踪 GitHub 发行版的应用也可以从 github.com/Tankobun/Tankobun 安装新版本。</string>
+    <string name="about_changelog_v43_signing">官方 APK 现由项目自行构建，并使用新密钥签名。从 4.2.2 或更早版本升级需要重新安装一次；之后的更新可正常安装，可在此处更新，也可使用 Obtainium 等应用。</string>
+    <string name="about_changelog_v43_extensions">可管理多个扩展仓库，其名称和显示设置会保留在设置与备份中。新扩展存放在 Tankobun 内部，已安装的扩展可迁移进来，并可批量更新。</string>
+    <string name="about_changelog_v43_translations">章节列表会显示扩展提供的翻译组信息，“翻译组”可优先选择首选翻译组，同时保留其他翻译组的章节。</string>
+    <string name="about_changelog_v43_filters">浏览筛选支持多个类型、状态、国家/地区和出版年份范围，筛选窗口也更稳定。</string>
+    <string name="about_changelog_v43_home">首页展示五部精选作品，使用更大的封面和插图，不同分类不再重复同一作品；来源不可用时，“继续阅读”会打开作品详情。</string>
+    <string name="about_changelog_v43_chapters">只有部分章节带有卷号时，章节顺序也能保持正确，同时修复了下一章、上一章和第一章。</string>
+    <string name="about_changelog_v43_security">扩展仓库、扩展文件和应用更新必须使用 HTTPS，会记住仓库签名身份，登录令牌的存储也更安全。</string>
+    <string name="about_changelog_v43_beta">新增“设置 &gt; 测试版功能”页面。小说阅读器、MangaBaka 目录和封面按人脸取景默认关闭，可在该页面开启。</string>
     <string name="sources_trust_section">待审核</string>
     <string name="sources_trust_group_hint">启用前请审核这些已安装的扩展。漫画已选择的来源会予以保留。</string>
     <string name="sources_trust_status">需要审核</string>

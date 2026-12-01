@@ -1,6 +1,6 @@
 # New APK signing key: one-time reinstall
 
-The signing key used for Tankobun 4.2.2 was lost. Android only installs an update when it is signed with the same key as the installed app, so the release after 4.2.2 cannot be installed over any earlier version. It uses a new key that is now kept safely, and later updates will install normally again.
+The signing key used for Tankobun 4.2.2 was lost. Android only installs an update when it is signed with the same key as the installed app, so Tankobun 4.3 cannot be installed over any earlier version. It uses a new key that is now kept safely, and later updates will install normally again.
 
 [English](#english) · [Português (Brasil)](#português-brasil) · [Español](#español) · [简体中文](#简体中文)
 
@@ -18,9 +18,11 @@ Uninstalling removes what backups do not contain: downloaded chapters, extension
 
 If Android says the app was not installed or conflicts with an existing package, the old version is still installed: follow the steps above.
 
+**Obtainium and similar apps:** they cannot update to 4.3 over the old version either. Follow the same steps; in step 3 you can install the new APK with Obtainium. After that, Obtainium keeps Tankobun updated from `https://github.com/Tankobun/Tankobun`, and updating inside the app becomes optional.
+
 ## Português (Brasil)
 
-A chave usada para assinar o Tankobun 4.2.2 foi perdida. O Android só instala uma atualização assinada com a mesma chave do app instalado, então a versão seguinte à 4.2.2 não instala por cima de nenhuma versão anterior. Ela usa uma chave nova, agora guardada com segurança, e as próximas atualizações voltam a instalar normalmente.
+A chave usada para assinar o Tankobun 4.2.2 foi perdida. O Android só instala uma atualização assinada com a mesma chave do app instalado, então o Tankobun 4.3 não instala por cima de nenhuma versão anterior. Ela usa uma chave nova, agora guardada com segurança, e as próximas atualizações voltam a instalar normalmente.
 
 **Quem é afetado:** todo mundo que tem o Tankobun instalado, em qualquer versão. Faça isto uma vez:
 
@@ -34,9 +36,11 @@ Desinstalar apaga o que não entra no backup: capítulos baixados, extensões e 
 
 Se o Android disser que o app não foi instalado ou que há conflito com um pacote existente, a versão antiga ainda está instalada: siga os passos acima.
 
+**Obtainium e apps parecidos:** eles também não conseguem atualizar para a 4.3 por cima da versão antiga. Siga os mesmos passos; no passo 3 você pode instalar o APK novo pelo Obtainium. Depois disso, o Obtainium mantém o Tankobun atualizado a partir de `https://github.com/Tankobun/Tankobun`, e atualizar pelo próprio app passa a ser opcional.
+
 ## Español
 
-La clave con la que se firmó Tankobun 4.2.2 se perdió. Android solo instala una actualización firmada con la misma clave que la app instalada, así que la versión posterior a 4.2.2 no se puede instalar encima de ninguna versión anterior. Usa una clave nueva, ahora guardada de forma segura, y las siguientes actualizaciones volverán a instalarse con normalidad.
+La clave con la que se firmó Tankobun 4.2.2 se perdió. Android solo instala una actualización firmada con la misma clave que la app instalada, así que Tankobun 4.3 no se puede instalar encima de ninguna versión anterior. Usa una clave nueva, ahora guardada de forma segura, y las siguientes actualizaciones volverán a instalarse con normalidad.
 
 **A quién afecta:** a todos los que tienen Tankobun instalado, en cualquier versión. Hazlo una vez:
 
@@ -50,9 +54,11 @@ Al desinstalar se pierde lo que las copias no incluyen: capítulos descargados, 
 
 Si Android indica que la app no se instaló o que hay un conflicto con un paquete existente, la versión anterior sigue instalada: sigue los pasos anteriores.
 
+**Obtainium y apps similares:** tampoco pueden actualizar a la 4.3 encima de la versión anterior. Sigue los mismos pasos; en el paso 3 puedes instalar el APK nuevo con Obtainium. Después, Obtainium mantiene Tankobun actualizado desde `https://github.com/Tankobun/Tankobun`, y actualizar desde la propia app pasa a ser opcional.
+
 ## 简体中文
 
-Tankobun 4.2.2 使用的签名密钥已丢失。Android 只会安装与已安装应用签名相同的更新，因此 4.2.2 之后的版本无法覆盖安装任何旧版本。新版本使用已妥善保管的新密钥，之后的更新将恢复正常安装。
+Tankobun 4.2.2 使用的签名密钥已丢失。Android 只会安装与已安装应用签名相同的更新，因此 Tankobun 4.3 无法覆盖安装任何旧版本。新版本使用已妥善保管的新密钥，之后的更新将恢复正常安装。
 
 **受影响的用户：**所有已安装 Tankobun 的用户，无论版本。只需操作一次：
 
@@ -65,3 +71,5 @@ Tankobun 4.2.2 使用的签名密钥已丢失。Android 只会安装与已安装
 卸载会删除备份中不包含的内容：已下载的章节、在 Tankobun 内安装的扩展和小说插件、AniList 与 MangaBaka 的登录状态，以及插件使用的网站登录状态。作为独立 Android 应用安装的扩展不受影响。
 
 如果 Android 提示应用未安装或与现有软件包冲突，说明旧版本仍然安装着，请按上述步骤操作。
+
+**Obtainium 等应用：**它们同样无法在旧版本上直接更新到 4.3。请按相同步骤操作，第 3 步可以用 Obtainium 安装新 APK。之后 Obtainium 会从 `https://github.com/Tankobun/Tankobun` 保持 Tankobun 为最新版本，在应用内更新就不再是必需的。

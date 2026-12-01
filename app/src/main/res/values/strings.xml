@@ -1153,6 +1153,15 @@
     <string name="about_changelog_v42_chapters">Daily chapter checks now include only Reading. Opening manga details refreshes chapter lists older than one day; manual reload remains available.</string>
     <string name="about_changelog_v42_security">Strengthened extension trust, backup and recommendation imports, login validation, and protection against syncing pending changes with another account.</string>
     <string name="about_changelog_v42_interface">Refined library navigation and screen-state preservation, with all new interface messages translated into the four supported languages.</string>
+    <string name="about_update_obtainium">You do not have to update here. Apps that follow GitHub releases, such as Obtainium, can install new versions from github.com/Tankobun/Tankobun.</string>
+    <string name="about_changelog_v43_signing">Official APKs are now built and signed by the project with a new key. Coming from 4.2.2 or earlier needed a one-time reinstall; later updates install normally, here or with apps such as Obtainium.</string>
+    <string name="about_changelog_v43_extensions">Manage several extension repositories, keeping their names and visibility in settings and backups. New extensions are stored privately in Tankobun, existing ones can be moved in, and updates can run in batches.</string>
+    <string name="about_changelog_v43_translations">Chapter lists show translation credits from extensions, and Translations can prioritize a preferred group while keeping chapters from other groups.</string>
+    <string name="about_changelog_v43_filters">Browse filters accept several formats, statuses, countries and publication-year ranges, in steadier dialogs.</string>
+    <string name="about_changelog_v43_home">Home shows five highlights with larger covers and artwork, does not repeat a title across genres, and Continue Reading opens the details when its source is unavailable.</string>
+    <string name="about_changelog_v43_chapters">Chapter order stays correct when only some chapters have a volume, which also fixes next, previous and first chapter.</string>
+    <string name="about_changelog_v43_security">Extension repositories, extension files and app updates must use HTTPS, repository signing identities are remembered, and sign-in tokens are stored more securely.</string>
+    <string name="about_changelog_v43_beta">New Settings &gt; Beta features page. The novel reader, the MangaBaka catalog and face-aware cover crops are off by default and can be turned on there.</string>
     <string name="sources_trust_section">Awaiting review</string>
     <string name="sources_trust_group_hint">Review these installed extensions before enabling them. Saved source selections are kept.</string>
     <string name="sources_trust_status">Review required</string>
