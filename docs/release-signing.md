@@ -89,6 +89,6 @@ Installed apps can only be told through the update manifest. Versions 4.0.0 to 4
 }
 ```
 
-4.2.2 reads `https://tankobun.github.io/Tankobun/updates.json` (`docs/updates.json`). Versions 4.0.0 to 4.2.1 read `https://johankrs.github.io/Tankobun/updates.json`, which no longer exists, so those users only learn about the change from the README, the release notes and the website.
+4.2.2 reads `https://tankobun.github.io/Tankobun/updates.json` (`docs/updates.json`). Versions 4.0.0 to 4.2.1 read an older address that no longer exists, so those users only learn about the change from the README, the release notes and the website.
 
 Also link [New APK signing key](signing-change.md) from the release notes and from the website download button, and publish the new certificate SHA-256 in the release notes.
